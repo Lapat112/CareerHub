@@ -25,38 +25,29 @@ CareerHub follows a service-oriented architecture by separating system operation
 
 ```mermaid
 flowchart LR
-    subgraph Clients["Client Applications"]
-        A[CareerHub]
-        B[WarehouseManager]
-    end
-
-    C[Nginx Load Balancer]
-    D[API Gateway]
-
-    A --> C
-    B --> C
-    C --> D
+    A[CareerHub] --> B[Nginx Load Balancer]
+    B --> C[API Gateway]
 
     subgraph MS["Microservices"]
         direction TB
-        E[History]
-        F[ShowData]
-        G[Upload]
-        H[User]
+        D[History]
+        E[ShowData]
+        F[Upload]
+        G[User]
     end
 
-    D --> E
-    D --> F
-    D --> G
+    C --> D
+    C --> E
+    C --> F
+    C --> G
+
+    H[(PostgreSQL)]
+    I[(MySQL)]
+
     D --> H
-
-    I[(PostgreSQL)]
-    J[(MySQL)]
-
-    E --> I
-    F --> I
+    E --> H
+    F --> H
     G --> I
-    H --> J
 ```
 
 ### Architecture Components
@@ -64,7 +55,6 @@ flowchart LR
 | Component | Responsibility |
 |---|---|
 | CareerHub | Main application for job seekers and employers |
-| WarehouseManager | Client application that communicates with the backend |
 | Nginx | Distributes incoming requests and acts as a Load Balancer |
 | API Gateway | Centralizes API routing, handles requests, and validates data before forwarding requests to backend services |
 | History Service | Handles history-related operations |
@@ -149,7 +139,7 @@ The job filtering system is being developed with the following capabilities:
 ### 6. Load Balancing
 
 - Use Nginx as a Reverse Proxy and Load Balancer.
-- Distribute incoming requests from client applications to the API Gateway.
+- Distribute incoming requests from the CareerHub application to the API Gateway.
 - Provide a centralized entry point for backend communication.
 
 ---
