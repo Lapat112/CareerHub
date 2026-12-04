@@ -50,6 +50,11 @@ flowchart LR
     G --> I
 ```
 
+### Data Diagram
+<img width="1006" height="782" alt="Data" src="https://github.com/user-attachments/assets/6b0bd953-7a84-4dd4-9435-4cc200544a23" />
+
+
+
 ### Architecture Components
 
 | Component | Responsibility |
