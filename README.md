@@ -1,4 +1,4 @@
-# CareerHub 
+# CareerHub 🚀
 
 **A Job Recruitment and Talent Search Platform**
 
@@ -8,7 +8,7 @@ This project focuses not only on frontend development but also on backend engine
 
 ---
 
-##  Project Overview
+## Project Overview
 
 CareerHub aims to make the recruitment and talent search process more convenient through two main capabilities:
 
@@ -17,44 +17,66 @@ CareerHub aims to make the recruitment and talent search process more convenient
 
 The system is designed with a focus on scalability, maintainability, and separation of responsibilities between services.
 
-##  System Architecture
+## System Architecture
 
 CareerHub follows a service-oriented architecture by separating system operations into multiple services, with an API Gateway acting as the central point for managing and forwarding requests to different backend services.
 
 ### Architecture Diagram
 
 ```mermaid
-flowchart TD
-    A[Client / React Application] --> B[Nginx Load Balancer]
-    B --> C1[API Gateway 1 : 8001]
-    B --> C2[API Gateway 2 : 8002]
-    B --> C3[API Gateway 3 : 8003]
-    C1 --> D[Backend Services]
-    C2 --> D
-    C3 --> D
-    D --> E1[FastAPI Service]
-    D --> E2[FastAPI Service]
-    D --> E3[FastAPI Service]
-    E1 --> F[(PostgreSQL)]
-    E2 --> F
-    E3 --> F
-    C1 --> G[File Upload Service]
-    G --> H[Supabase Storage]
+flowchart LR
+    subgraph Clients["Client Applications"]
+        A[CareerHub]
+        B[WarehouseManager]
+    end
+
+    C[Nginx Load Balancer]
+    D[API Gateway]
+
+    A --> C
+    B --> C
+    C --> D
+
+    subgraph MS["Microservices"]
+        direction TB
+        E[History]
+        F[ShowData]
+        G[Upload]
+        H[User]
+    end
+
+    D --> E
+    D --> F
+    D --> G
+    D --> H
+
+    I[(PostgreSQL)]
+    J[(MySQL)]
+
+    E --> I
+    F --> I
+    G --> I
+    H --> J
 ```
 
 ### Architecture Components
 
 | Component | Responsibility |
 |---|---|
-| React Frontend | User interface and client-side interactions |
+| CareerHub | Main application for job seekers and employers |
+| WarehouseManager | Client application that communicates with the backend |
 | Nginx | Distributes incoming requests and acts as a Load Balancer |
 | API Gateway | Centralizes API routing, handles requests, and validates data before forwarding requests to backend services |
-| FastAPI Services | Processes business logic and manages backend data |
-| PostgreSQL | Relational database for storing application data |
+| History Service | Handles history-related operations |
+| ShowData Service | Handles data retrieval and display |
+| Upload Service | Handles data and file upload operations |
+| User Service | Handles user-related operations |
+| PostgreSQL | Relational database used by History, ShowData, and Upload services |
+| MySQL | Relational database used by the User service |
 
-This architecture separates the responsibilities of the Frontend, API Gateway, Backend Services, and storage systems, making the application easier to maintain and extend.
+This architecture separates the responsibilities of the frontend, API Gateway, backend services, and databases, making the application easier to maintain and extend.
 
-##  Technology Stack
+## Technology Stack
 
 ### Frontend
 - React
@@ -72,6 +94,7 @@ This architecture separates the responsibilities of the Frontend, API Gateway, B
 
 ### Database & Storage
 - PostgreSQL
+- MySQL
 
 ### Infrastructure & Security
 - Nginx
@@ -84,7 +107,7 @@ This architecture separates the responsibilities of the Frontend, API Gateway, B
 - Express Rate Limit
 - Input Validation
 
-##  Key Features
+## Key Features
 
 ### 1. User Authentication
 
@@ -126,8 +149,8 @@ The job filtering system is being developed with the following capabilities:
 ### 6. Load Balancing
 
 - Use Nginx as a Reverse Proxy and Load Balancer.
-- Support multiple API Gateway instances.
-- Designed to distribute incoming requests across Gateway instances.
+- Distribute incoming requests from client applications to the API Gateway.
+- Provide a centralized entry point for backend communication.
 
 ---
 
@@ -151,7 +174,7 @@ This approach gives each service a clearly defined responsibility, making the sy
 
 ---
 
-##  Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -161,8 +184,8 @@ Make sure the following tools are installed:
 - npm
 - Python
 - PostgreSQL
-
-Nginx is also required for the load balancing infrastructure.
+- MySQL
+- Nginx
 
 ### Frontend Installation
 
@@ -209,10 +232,10 @@ cd <python-service-directory>
 # Create a virtual environment
 python -m venv venv
 
-# Activate the virtual environment (Windows)
+# Activate a virtual environment (Windows)
 venv\Scripts\activate
 
-# Activate the virtual environment (macOS / Linux)
+# Activate a virtual environment (macOS / Linux)
 source venv/bin/activate
 
 # Install dependencies
@@ -225,7 +248,7 @@ Repeat the installation process for each Python service that has its own `requir
 
 Configure the required environment variables for each service, including:
 
-- Database connection settings
+- Database connection settings for PostgreSQL and MySQL
 - JWT secrets
 - Backend service URLs
 - Supabase configuration, if required
@@ -241,7 +264,8 @@ Make sure the required backend services are running before starting the frontend
 **Note:** Replace the example directory names and startup commands with the actual paths and commands used in this repository.
 
 ---
-##  Project Goals
+
+## Project Goals
 
 The main goal of CareerHub is to gain practical experience in designing and developing backend systems beyond basic CRUD operations.
 
