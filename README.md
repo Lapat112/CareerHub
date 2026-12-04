@@ -1,4 +1,4 @@
-# CareerHub 🚀
+# CareerHub 
 
 **A Job Recruitment and Talent Search Platform**
 
@@ -8,7 +8,7 @@ This project focuses not only on frontend development but also on backend engine
 
 ---
 
-## 📌 Project Overview
+##  Project Overview
 
 CareerHub aims to make the recruitment and talent search process more convenient through two main capabilities:
 
@@ -17,7 +17,7 @@ CareerHub aims to make the recruitment and talent search process more convenient
 
 The system is designed with a focus on scalability, maintainability, and separation of responsibilities between services.
 
-## 🏗️ System Architecture
+##  System Architecture
 
 CareerHub follows a service-oriented architecture by separating system operations into multiple services, with an API Gateway acting as the central point for managing and forwarding requests to different backend services.
 
@@ -54,7 +54,7 @@ flowchart TD
 
 This architecture separates the responsibilities of the Frontend, API Gateway, Backend Services, and storage systems, making the application easier to maintain and extend.
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 ### Frontend
 - React
@@ -84,7 +84,7 @@ This architecture separates the responsibilities of the Frontend, API Gateway, B
 - Express Rate Limit
 - Input Validation
 
-## ✨ Key Features
+##  Key Features
 
 ### 1. User Authentication
 
@@ -151,7 +151,7 @@ This approach gives each service a clearly defined responsibility, making the sy
 
 ---
 
-## 💻 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -241,8 +241,7 @@ Make sure the required backend services are running before starting the frontend
 **Note:** Replace the example directory names and startup commands with the actual paths and commands used in this repository.
 
 ---
-
-## 🎯 Project Goals
+##  Project Goals
 
 The main goal of CareerHub is to gain practical experience in designing and developing backend systems beyond basic CRUD operations.
 
