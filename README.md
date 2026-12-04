@@ -1,4 +1,4 @@
-# CareerHub 🚀
+# CareerHub 
 
 **A Job Recruitment and Talent Search Platform**
 
