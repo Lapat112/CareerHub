@@ -1,25 +1,25 @@
 # CareerHub 🚀
 
-**A Job Recruitment Platform with a Microservices-Based Backend Architecture**
+**A Job Recruitment and Talent Search Platform**
 
-CareerHub is a web application designed to connect job seekers and employers through a centralized recruitment platform. Users can create profiles, upload resumes (CVs), explore job opportunities, and search for suitable positions.
+CareerHub is a web application developed to connect job seekers and employers through a centralized platform. Users can create profiles, upload resumes (CVs), explore job opportunities, and find positions that match their skills and qualifications.
 
-The project focuses not only on frontend development but also on backend engineering, API design, service communication, security, and system architecture.
+This project focuses not only on frontend development but also on backend engineering, API design, service communication, security, and system architecture.
 
 ---
 
 ## 📌 Project Overview
 
-CareerHub aims to simplify the recruitment process by providing two main capabilities:
+CareerHub aims to make the recruitment and talent search process more convenient through two main capabilities:
 
-- **For Job Seekers:** Create a profile, upload a CV, and explore available job opportunities.
-- **For Employers:** Publish job positions and find potential candidates based on their qualifications and skills.
+- **For Job Seekers:** Create profiles and upload CVs.
+- **For Employers:** Easily find candidates who match their recruitment requirements.
 
-The system is being developed with a focus on scalability, maintainability, and separation of responsibilities between services.
+The system is designed with a focus on scalability, maintainability, and separation of responsibilities between services.
 
 ## 🏗️ System Architecture
 
-CareerHub uses a service-oriented architecture with an API Gateway and multiple backend services.
+CareerHub follows a service-oriented architecture by separating system operations into multiple services, with an API Gateway acting as the central point for managing and forwarding requests to different backend services.
 
 ### Architecture Diagram
 
@@ -44,30 +44,26 @@ flowchart TD
 
 ### Architecture Components
 
-| Component        | Responsibility                               |
-| ---------------- | -------------------------------------------- |
-| React Frontend   | User interface and client-side interactions  |
-| Nginx            | Load balancing and request distribution      |
-| API Gateway      | Centralized API routing and request handling |
-| FastAPI Services | Backend business logic and data processing   |
-| PostgreSQL       | Relational database for application data     |
-| Supabase Storage | File and CV document storage                 |
+| Component | Responsibility |
+|---|---|
+| React Frontend | User interface and client-side interactions |
+| Nginx | Distributes incoming requests and acts as a Load Balancer |
+| API Gateway | Centralizes API routing, handles requests, and validates data before forwarding requests to backend services |
+| FastAPI Services | Processes business logic and manages backend data |
+| PostgreSQL | Relational database for storing application data |
 
-The architecture separates the frontend, gateway, backend services, and storage to make the system easier to maintain and extend.
+This architecture separates the responsibilities of the Frontend, API Gateway, Backend Services, and storage systems, making the application easier to maintain and extend.
 
 ## 🛠️ Technology Stack
 
 ### Frontend
-
 - React
 - TypeScript
 - Tailwind CSS
 - React Router
-- Axios
 - Vite
 
 ### Backend
-
 - Node.js
 - Express.js
 - TypeScript
@@ -75,12 +71,9 @@ The architecture separates the frontend, gateway, backend services, and storage 
 - FastAPI
 
 ### Database & Storage
-
 - PostgreSQL
-- Supabase Storage
 
 ### Infrastructure & Security
-
 - Nginx
 - API Gateway
 - Load Balancing
@@ -95,27 +88,25 @@ The architecture separates the frontend, gateway, backend services, and storage 
 
 ### 1. User Authentication
 
-- User login and authentication.
+- User registration and login.
 - JWT-based authentication.
-- Secure password hashing with Bcrypt.
-- Cookie-based access token handling.
+- Password hashing using Bcrypt before storage.
+- Access Token management through cookies.
 
 ### 2. CV Management
 
-- Submit personal information and professional details.
-- Upload CV information.
-- Store CV documents using Supabase Storage.
-- Associate uploaded files with application records.
+- Upload and store CV information.
+- Associate uploaded files with corresponding database records.
 
 ### 3. Job Management
 
 - Create and manage job postings.
-- Store job information such as job title, salary, location, and required skills.
-- Retrieve job listings for job seekers.
+- Store job details such as job title, salary, location, and required skills.
+- Retrieve job listings for job seekers to explore.
 
 ### 4. Job Search & Filtering
 
-The planned filtering system supports:
+The job filtering system is being developed with the following capabilities:
 
 - Job Type
 - Location
@@ -128,86 +119,50 @@ The planned filtering system supports:
 
 - Centralized API routing.
 - Forward client requests to backend services.
-- Request validation.
-- CORS configuration.
-- Security headers using Helmet.
-- Rate limiting to control excessive requests.
+- Validate incoming request data.
+- Configure access permissions using CORS.
+- Apply Rate Limiting to prevent excessive requests.
 
 ### 6. Load Balancing
 
-- Nginx as a reverse proxy and load balancer.
-- Multiple API Gateway instances.
+- Use Nginx as a Reverse Proxy and Load Balancer.
+- Support multiple API Gateway instances.
 - Designed to distribute incoming requests across Gateway instances.
 
 ---
 
-## 🔐 Security Considerations
-
-Security is considered throughout the development process.
-
-- **Password Hashing:** Bcrypt is used to hash passwords before storing them.
-- **JWT Authentication:** Tokens are used to authenticate requests.
-- **Input Validation:** Validate incoming data before processing it.
-- **Rate Limiting:** Limit repeated requests to reduce abuse.
-- **CORS:** Control which origins are allowed to access the API.
-- **Parameterized SQL Queries:** Use parameterized queries to reduce SQL injection risks.
-- **Environment Variables:** Keep sensitive configuration and credentials outside source code.
-
 ## 🧠 Engineering Challenges & Decisions
 
-### Migrating User Identification from Integer IDs to UUID
+### Migrating User Identification from Integer ID to UUID
 
-During development, the user identification system was changed from integer-based IDs to UUIDs to improve identifier design and avoid exposing sequential identifiers.
+During development, the user identification system was changed from Integer IDs to UUIDs to improve identifier design and avoid exposing sequential identifiers.
 
-This introduced a database migration challenge because existing records were already stored using integer IDs.
+This change introduced a database migration challenge because existing records were already stored using Integer IDs.
 
-The solution involved introducing a UUID column and migrating existing records while maintaining data relationships.
+The approach involved adding a UUID column and migrating existing records while maintaining relationships between database records.
 
-**Key lesson:** Database schema and identifier strategies should be considered early in system design, especially when an application is expected to grow.
+**Key Lesson:** Database schema design and identifier strategies should be considered early in development, especially for applications that may need to scale in the future.
 
 ### Separating Application Responsibilities
 
-As the project expanded, the backend was organized into separate services instead of keeping all application logic in a single server.
+As the project became more complex, the backend architecture was reorganized into multiple services instead of keeping all application logic in a single server.
 
-This approach helps isolate responsibilities and makes individual services easier to maintain and extend.
+This approach gives each service a clearly defined responsibility, making the system easier to maintain, modify, and extend.
 
 ---
-
-## 🚧 Development Roadmap
-
-CareerHub is an ongoing development project. The following improvements are being explored or implemented:
-
-- [x] React frontend foundation
-- [x] API Gateway implementation
-- [x] Backend service communication
-- [x] PostgreSQL integration
-- [x] JWT authentication foundation
-- [x] CV data submission
-- [x] CV file upload integration
-- [ ] Complete CV file-to-database association
-- [ ] Complete job filtering business logic
-- [ ] Gateway health monitoring
-- [ ] Improve load balancing and failure handling
-- [ ] Redis for distributed rate limiting and caching
-- [ ] Docker containerization
-- [ ] Kubernetes orchestration
-- [ ] CI/CD pipeline
-- [ ] AI-powered CV analysis
-
-*The roadmap reflects the project's development direction. Features may change as implementation progresses.*
 
 ## 💻 Getting Started
 
 ### Prerequisites
 
-Make sure you have installed:
+Make sure the following tools are installed:
 
 - Node.js
 - npm
 - Python
 - PostgreSQL
 
-Additional services such as Nginx and Supabase are required for the corresponding backend and storage workflows.
+Nginx is also required for the load balancing infrastructure.
 
 ### Frontend Installation
 
@@ -227,38 +182,83 @@ npm run dev
 
 The frontend development server will display its local URL in the terminal.
 
-### Environment Configuration
+### Backend Installation
 
-Configure the required environment variables for each service before running the application.
+The backend consists of Node.js/Express and Python/FastAPI services. Each service must be installed and started separately.
 
-Do not commit `.env` files, database passwords, JWT secrets, or Supabase service-role keys to the repository.
+**1. Install Node.js Backend Dependencies**
+
+Navigate to the API Gateway or Node.js service directory:
+
+```bash
+# Navigate to the backend service directory
+cd <backend-directory>
+
+# Install dependencies
+npm install
+```
+
+**2. Install Python Backend Dependencies**
+
+Navigate to the FastAPI service directory:
+
+```bash
+# Navigate to the Python service directory
+cd <python-service-directory>
+
+# Create a virtual environment
+python -m venv venv
+
+# Activate the virtual environment (Windows)
+venv\Scripts\activate
+
+# Activate the virtual environment (macOS / Linux)
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+Repeat the installation process for each Python service that has its own `requirements.txt`.
+
+**3. Configure Environment Variables**
+
+Configure the required environment variables for each service, including:
+
+- Database connection settings
+- JWT secrets
+- Backend service URLs
+- Supabase configuration, if required
+
+Make sure that each service uses the correct port and connection settings.
+
+**4. Start Backend Services**
+
+Start each backend service using its corresponding startup command or npm script.
+
+Make sure the required backend services are running before starting the frontend application.
+
+**Note:** Replace the example directory names and startup commands with the actual paths and commands used in this repository.
+
+---
 
 ## 🎯 Project Goals
 
-The main goal of CareerHub is to gain practical experience in designing and developing a backend system beyond basic CRUD operations.
+The main goal of CareerHub is to gain practical experience in designing and developing backend systems beyond basic CRUD operations.
 
-Key learning objectives include:
+The key learning objectives include:
 
 - Designing RESTful APIs.
 - Building API Gateway architecture.
 - Managing communication between backend services.
 - Designing relational databases.
-- Implementing authentication and authorization.
+- Implementing Authentication.
 - Applying backend security practices.
-- Understanding load balancing and service availability.
-- Designing systems with scalability and maintainability in mind.
+- Understanding Load Balancing and system availability.
+- Designing scalable and maintainable systems.
 
 ## 👨‍💻 Developer
 
-**Lapat**
-
 GitHub: [@Lapat112](https://github.com/Lapat112)
 
-Project Repository: [CareerHub](https://github.com/Lapat112/careerhub)
-
----
-
-*CareerHub is a personal software engineering project focused on full-stack development and backend system architecture.*
-
-      
-    
+Repository: [CareerHub](https://github.com/Lapat112/careerhub)
