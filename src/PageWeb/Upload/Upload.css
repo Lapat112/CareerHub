@@ -1,3 +1,4 @@
+
 .profile-wrapper {
   box-sizing: border-box;
   width: 100%;
@@ -123,7 +124,8 @@
 }
 
 .form-field input,
-.form-field textarea {
+.form-field textarea,
+.form-field select {
   width: 100%;
   padding: 10px 16px;
   border-radius: 8px;
@@ -134,12 +136,18 @@
   background-color: #fff;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
   height: 40px;
 }
 
+.form-field select {
+  cursor: pointer;
+}
+
 .form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-field select:focus {
   outline: none;
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
@@ -152,6 +160,40 @@
 
 .form-field textarea {
   resize: vertical;
+}
+
+/* Head Cv */
+.job-card {
+  width: 100%;
+}
+
+.job-card-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.job-card-body > .form-field:first-child {
+  grid-column: 1 / -1;
+}
+
+.job-card-body > .form-row {
+  display: contents;
+}
+
+.job-card-body > .form-row .form-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.job-card-body .form-field label {
+  margin-bottom: 8px;
+}
+
+.job-card-body .form-field input,
+.job-card-body .form-field select {
+  width: 100%;
+  height: 44px;
 }
 
 /* Actions */
@@ -171,5 +213,17 @@
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .job-card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .job-card-body > .form-field:first-child {
+    grid-column: auto;
+  }
+
+  .job-card-body > .form-row {
+    display: contents;
   }
 }

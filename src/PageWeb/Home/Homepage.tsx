@@ -28,9 +28,9 @@ function Homepage() {
           </div>
           {/* bord */}
           <div className="hero-image">
-            <div className="dashboard-mock">
-             {/*ใส่รูปตรงนี้ด้วย */}
-            </div>
+         <div className="dashboard-mock">
+          <img src="Drow.jpg" alt="Dashboard" className="dashboard-image"/>
+</div>
           </div>
         </section>
       </div>

@@ -61,7 +61,7 @@ useEffect(() => {
 
       </div>
 
-      <div className="Cv-back"></div>
+     
 
     </div>
   );
