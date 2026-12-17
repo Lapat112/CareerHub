@@ -1,4 +1,13 @@
 # CareerHub 
+### Home
+<img width="1880" height="851" alt="image" src="https://github.com/user-attachments/assets/7aa5330d-7032-40cd-97a2-02199ecad813" />
+
+### Search for Personnel
+<img width="1878" height="847" alt="image" src="https://github.com/user-attachments/assets/c5e66ca4-9a41-4dc2-8331-21b029f1efa1" />
+
+### Upload
+<img width="1075" height="921" alt="image" src="https://github.com/user-attachments/assets/dd173feb-7d43-4c84-85b5-87cdc73a7a3b" />
+
 
 **A Job Recruitment and Talent Search Platform**
 
@@ -43,7 +52,6 @@ CareerHub follows a service-oriented architecture by separating system operation
 | Upload Service | Handles data and file upload operations |
 | User Service | Handles user-related operations |
 | PostgreSQL | Relational database used by History, ShowData, and Upload services |
-| MySQL | Relational database used by the User service |
 
 This architecture separates the responsibilities of the frontend, API Gateway, backend services, and databases, making the application easier to maintain and extend.
 
