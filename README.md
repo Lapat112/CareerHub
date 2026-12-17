@@ -22,7 +22,6 @@ This project focuses not only on frontend development but also on backend engine
 CareerHub aims to make the recruitment and talent search process more convenient through two main capabilities:
 
 - **For Job Seekers:** Create profiles and upload CVs.
-- **For Employers:** Easily find candidates who match their recruitment requirements.
 
 The system is designed with a focus on scalability, maintainability, and separation of responsibilities between services.
 
@@ -112,7 +111,7 @@ The job filtering system is being developed with the following capabilities:
 
 - Job Type
 - Location
-- Salary Range
+- Salary 
 - Work Mode
 - Multiple filters in a single request
 - Pagination and Sorting
@@ -122,7 +121,6 @@ The job filtering system is being developed with the following capabilities:
 - Centralized API routing.
 - Forward client requests to backend services.
 - Validate incoming request data.
-- Configure access permissions using CORS.
 - Apply Rate Limiting to prevent excessive requests.
 
 ### 6. Load Balancing
@@ -130,26 +128,6 @@ The job filtering system is being developed with the following capabilities:
 - Use Nginx as a Reverse Proxy and Load Balancer.
 - Distribute incoming requests from the CareerHub application to the API Gateway.
 - Provide a centralized entry point for backend communication.
-
----
-
-## 🧠 Engineering Challenges & Decisions
-
-### Migrating User Identification from Integer ID to UUID
-
-During development, the user identification system was changed from Integer IDs to UUIDs to improve identifier design and avoid exposing sequential identifiers.
-
-This change introduced a database migration challenge because existing records were already stored using Integer IDs.
-
-The approach involved adding a UUID column and migrating existing records while maintaining relationships between database records.
-
-**Key Lesson:** Database schema design and identifier strategies should be considered early in development, especially for applications that may need to scale in the future.
-
-### Separating Application Responsibilities
-
-As the project became more complex, the backend architecture was reorganized into multiple services instead of keeping all application logic in a single server.
-
-This approach gives each service a clearly defined responsibility, making the system easier to maintain, modify, and extend.
 
 ---
 
@@ -220,45 +198,7 @@ source venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 ```
-
-Repeat the installation process for each Python service that has its own `requirements.txt`.
-
-**3. Configure Environment Variables**
-
-Configure the required environment variables for each service, including:
-
-- Database connection settings for PostgreSQL and MySQL
-- JWT secrets
-- Backend service URLs
-- Supabase configuration, if required
-
-Make sure that each service uses the correct port and connection settings.
-
-**4. Start Backend Services**
-
-Start each backend service using its corresponding startup command or npm script.
-
-Make sure the required backend services are running before starting the frontend application.
-
-**Note:** Replace the example directory names and startup commands with the actual paths and commands used in this repository.
-
 ---
-
-## Project Goals
-
-The main goal of CareerHub is to gain practical experience in designing and developing backend systems beyond basic CRUD operations.
-
-The key learning objectives include:
-
-- Designing RESTful APIs.
-- Building API Gateway architecture.
-- Managing communication between backend services.
-- Designing relational databases.
-- Implementing Authentication.
-- Applying backend security practices.
-- Understanding Load Balancing and system availability.
-- Designing scalable and maintainable systems.
-
 # Link Git
 
 ### WarehouseManager
