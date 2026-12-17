@@ -23,34 +23,10 @@ CareerHub follows a service-oriented architecture by separating system operation
 
 ### Architecture Diagram
 
-```mermaid
-flowchart LR
-    A[CareerHub] --> B[Nginx Load Balancer]
-    B --> C[API Gateway]
+<img width="1348" height="692" alt="image" src="https://github.com/user-attachments/assets/bc65934e-9733-47d4-be6e-0745891e482f" />
 
-    subgraph MS["Microservices"]
-        direction TB
-        D[History]
-        E[ShowData]
-        F[Upload]
-        G[User]
-    end
 
-    C --> D
-    C --> E
-    C --> F
-    C --> G
-
-    H[(PostgreSQL)]
-    I[(MySQL)]
-
-    D --> H
-    E --> H
-    F --> H
-    G --> I
-```
-
-### Data Diagram
+### ER Diagram CareerHub
 <img width="1006" height="782" alt="Data" src="https://github.com/user-attachments/assets/6b0bd953-7a84-4dd4-9435-4cc200544a23" />
 
 
@@ -275,8 +251,26 @@ The key learning objectives include:
 - Understanding Load Balancing and system availability.
 - Designing scalable and maintainable systems.
 
-## 👨‍💻 Developer
+# Link Git
 
-GitHub: [@Lapat112](https://github.com/Lapat112)
+### WarehouseManager
+[WarehouseManager](https://github.com/Lapat112/WarehouseManager)
 
-Repository: [CareerHub](https://github.com/Lapat112/careerhub)
+### Load-balancer
+[Load-balancer](https://github.com/Lapat112/Load-balancer)
+
+### API-Gateway
+[API-Gateway](https://github.com/Lapat112/API-Gateway)
+
+### ShowData
+[ShowData](https://github.com/Lapat112/ShowData)
+
+### Upload
+[Upload](https://github.com/Lapat112/Upload)
+
+### History
+[History](https://github.com/Lapat112/History)
+
+# Next Version
+
+<img width="1269" height="547" alt="image" src="https://github.com/user-attachments/assets/ba5dae30-9903-4736-acdf-b8b7e8bffad0" />
